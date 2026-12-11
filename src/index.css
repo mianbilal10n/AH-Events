@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --color-champagne: #C6A46A;
+  --color-rich-gold: #A77C32;
+  --color-soft-gold: #E6D3A5;
+  --color-ivory: #FAF7F0;
+  --color-cream: #FFFDF8;
+  --color-beige: #E9DFD0;
+  --color-dusty-rose: #C99A9B;
+  --color-espresso: #29221D;
+  --color-taupe: #756B61;
+  --color-forest: #455448;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --font-script: "Allura", cursive;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF7F0;
+    color: #29221D;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FAF7F0;
+    color: #29221D;
+  }
+
+  [dir="rtl"] body {
+    font-family: var(--font-urdu), var(--font-sans);
+  }
+
+  [dir="rtl"] .font-urdu-adaptive {
+    font-family: var(--font-urdu), serif;
+    line-height: 2.05;
+  }
+}
+
+/* Editorial outlined italic typography for occasion marquee */
+.marquee-outlined {
+  -webkit-text-stroke: 1px rgba(198, 164, 106, 0.55);
+  color: transparent;
+  transition: color 0.3s ease, -webkit-text-stroke 0.3s ease;
+}
+
+.marquee-outlined:hover {
+  -webkit-text-stroke: 1px #A77C32;
+  color: rgba(198, 164, 106, 0.14);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+[dir="rtl"] .animate-marquee {
+  animation-direction: reverse;
+}
+
+/* Gold fill wipe button effect */
+.btn-gold-wipe {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-gold-wipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #A77C32;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+[dir="rtl"] .btn-gold-wipe::before {
+  transform-origin: right center;
+}
+
+.btn-gold-wipe:hover::before {
+  transform: scaleX(1);
+}
+
+/* Gentle WhatsApp bounce every 6 seconds */
+@keyframes wa-gentle-bounce {
+  0%, 84%, 100% {
+    transform: translateY(0);
+  }
+  90% {
+    transform: translateY(-7px);
+  }
+  95% {
+    transform: translateY(-2px);
+  }
+}
+
+.animate-wa-bounce {
+  animation: wa-gentle-bounce 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-wa-bounce {
+    animation: none !important;
+  }
+}
+
+/* Subtle custom scrollbar for horizontal desktop gallery */
+.luxury-hscroll::-webkit-scrollbar {
+  height: 6px;
+}
+.luxury-hscroll::-webkit-scrollbar-track {
+  background: #E9DFD0;
+}
+.luxury-hscroll::-webkit-scrollbar-thumb {
+  background: #C6A46A;
+}

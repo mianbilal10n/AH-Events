@@ -1,0 +1,6 @@
+{
+  "name": "AH Events",
+  "description": "Luxury event decoration, bespoke wedding stage styling, Mehndi setups, and floral artistry by AH Events.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
